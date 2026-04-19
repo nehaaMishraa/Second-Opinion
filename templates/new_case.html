@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2><i class="fa-solid fa-file-medical"></i> Submit a New Case</h2>
+    <p>Provide the historical context, current recommendation, and your preferences for AI analysis.</p>
+
+    <!-- MUST INCLUDE enctype="multipart/form-data" FOR UPLOADS -->
+    <form action="{{ url_for('new_case') }}" method="POST" class="case-form" enctype="multipart/form-data">
+        
+        <!-- NEW: PDF Upload Field -->
+        <div class="form-group" style="background: #e0f2fe; padding: 1.5rem; border-radius: 10px; border: 2px dashed #0ea5e9;">
+            <label for="medical_pdf"><i class="fa-solid fa-file-pdf" style="color: #0284c7;"></i> Upload Medical Report (PDF) - <i>Optional</i></label>
+            <span class="field-hint">Upload a doctor's report, lab results, or imaging summaries to give the AI exact clinical data.</span>
+            <input type="file" name="medical_pdf" id="medical_pdf" accept=".pdf" style="background: white; border: none; padding: 0.5rem 0;">
+        </div>
+
+        <div class="form-group">
+            <label for="title">Case Title</label>
+            <input type="text" name="title" id="title" placeholder="e.g., Grandmother's Spinal Surgery Analysis" required>
+        </div>
+
+        <div class="form-group">
+            <label for="past_history">Historical Context</label>
+            <span class="field-hint">Describe what doctors said in the past, previous treatments, or original diagnosis.</span>
+            <textarea name="past_history" id="past_history" placeholder="In 2016, she was diagnosed with..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="current_recommendation">Current Recommendation</label>
+            <span class="field-hint">What are doctors currently suggesting? (e.g., Invasive Surgery)</span>
+            <textarea name="current_recommendation" id="current_recommendation" placeholder="Doctors are currently recommending a spinal fusion..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="preferences">Specific Concerns & Preferred Alternatives (Optional)</label>
+            <span class="field-hint">What alternatives are you hoping to explore? (e.g., non-invasive therapy, medication, holistic)</span>
+            <textarea name="preferences" id="preferences" placeholder="I am hoping to avoid surgery and looking for physical therapy or medicinal alternatives."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit"><i class="fa-solid fa-microchip"></i> Generate Second Opinion</button>
+    </form>
+</div>
+{% endblock %}
